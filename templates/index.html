@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Unlock — 6 Digit Password Recovery</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔓</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <main class="shell">
+    <header class="head">
+      <div class="logo">🔓</div>
+      <div>
+        <h1>PDF Password Unlock</h1>
+        <p class="tagline brand">Made by <strong>TB LADLA PRODUCTION</strong> • Specially designed for <strong>ANAS Computer</strong></p>
+      </div>
+      <span class="badge">100% Local</span>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="step">1</span>
+        <div>
+          <h2>PDF Upload Karein</h2>
+          <p class="muted">File aapke computer se bahar nahi jati.</p>
+        </div>
+      </div>
+
+      <label class="drop" id="dropZone" for="fileInput">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+        <div class="drop-icon">📄</div>
+        <div class="drop-title">PDF yahan drag karein ya click karke select karein</div>
+        <div class="drop-sub">Max 50 MB</div>
+      </label>
+
+      <div class="file-info" id="fileInfo" hidden>
+        <span class="file-icon">📕</span>
+        <div class="file-meta">
+          <strong id="fileName">—</strong>
+          <span id="fileMeta" class="muted">—</span>
+        </div>
+        <span class="pill" id="fileLock">—</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="step">2</span>
+        <div>
+          <h2>Range aur Settings</h2>
+          <p class="muted">Apni marzi ki range dein — 1 digit se 1000+ digits tak.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="rangeStart">Start</label>
+          <input type="text" id="rangeStart" value="000000" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="rangeEnd">End</label>
+          <input type="text" id="rangeEnd" value="999999" inputmode="numeric" autocomplete="off" placeholder="999999" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="workerCount">CPU Workers</label>
+          <select id="workerCount"></select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="startBtn" disabled>🔍 Brute Force Start</button>
+        <button type="button" class="btn danger" id="cancelBtn" hidden>Rooken</button>
+      </div>
+    </section>
+
+    <section class="card" id="progressCard" hidden>
+      <div class="card-head">
+        <span class="step">3</span>
+        <div>
+          <h2>Progress</h2>
+          <p class="muted" id="statusText">Shuru ho raha hai...</p>
+        </div>
+        <span class="spinner" id="spinner"></span>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stats">
+        <div><span class="stat-label">Check kiye</span><strong id="checkedText">0 / 0</strong></div>
+        <div><span class="stat-label">Speed</span><strong id="speedText">0 /s</strong></div>
+        <div><span class="stat-label">Bacha hua</span><strong id="etaText">—</strong></div>
+        <div><span class="stat-label">Chal raha hai</span><strong id="elapsedText">0:00</strong></div>
+      </div>
+    </section>
+
+    <section class="card result" id="resultBox" hidden>
+      <div class="result-icon" id="resultIcon">✅</div>
+      <h2 id="resultTitle">Password mil gaya!</h2>
+      <p class="muted" id="resultSub">—</p>
+      <div class="password" id="passwordBox">——————</div>
+      <a class="btn primary" id="downloadLink" href="#">⬇ Unlocked PDF Download Karein</a>
+    </section>
+
+    <div class="error" id="errorBox" hidden></div>
+
+    <footer>
+      <div class="footer-brand">Made by <strong>TB LADLA PRODUCTION</strong></div>
+      <div class="footer-sub">Specially designed for <strong>ANAS Computer</strong></div>
+      <div class="footer-note">Sab kuch <code>127.0.0.1</code> par chalta hai — koi cloud upload nahi.</div>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

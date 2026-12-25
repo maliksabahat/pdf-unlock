@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Runtime uploads / outputs (user PDFs — never commit)
+uploads/
+outputs/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
